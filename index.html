@@ -1,0 +1,563 @@
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Cairo',sans-serif;
+  background:
+    radial-gradient(circle at 10% 20%, #ffd166 0 80px, transparent 80px),
+    radial-gradient(circle at 85% 25%, #4cc9f0 0 70px, transparent 70px),
+    radial-gradient(circle at 30% 80%, #ff70a6 0 60px, transparent 60px),
+    linear-gradient(135deg,#fff9db,#e0f7ff);
+  min-height:100vh;
+}
+
+.g{
+  max-width:1100px;
+  margin:auto;
+  padding:25px;
+}
+
+/* HEADER */
+
+.hdr{
+  display:flex;
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.hdr-title{
+  flex:1;
+  padding:20px;
+  border-radius:25px;
+  background:linear-gradient(135deg,#9b5de5,#4cc9f0);
+  color:white;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.t1{
+  font-size:28px !important;
+  font-weight:800 !important;
+}
+
+.t2{
+  font-size:15px;
+  margin-top:5px;
+}
+
+.hdr-stats{
+  display:flex;
+  gap:12px;
+}
+
+.stat{
+  min-width:100px;
+  border-radius:25px;
+  background:white;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+  text-align:center;
+  padding:12px;
+}
+
+.stat .n{
+  font-size:32px;
+  font-weight:800;
+  color:#9b5de5;
+}
+
+.stat .l{
+  color:#666;
+}
+
+/* PROGRESS BAR */
+
+.pbar-wrap{
+  height:18px;
+  background:white;
+  border-radius:30px;
+  overflow:hidden;
+  box-shadow:0 5px 15px rgba(0,0,0,.08);
+  margin-bottom:20px;
+}
+
+.pbar{
+  height:100%;
+  background:linear-gradient(
+      90deg,
+      #ff70a6,
+      #ffd166,
+      #80ed99,
+      #4cc9f0
+  );
+}
+
+/* PHASES */
+
+.phase-strip{
+  display:flex;
+  gap:10px;
+  margin-bottom:25px;
+}
+
+.ph{
+  flex:1;
+  height:55px;
+  border-radius:50px;
+  font-weight:700;
+  font-size:14px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:.3s;
+}
+
+.p1{background:#ffd166;}
+.p2{background:#80ed99;}
+.p3{background:#4cc9f0;}
+.p4{background:#ff70a6;color:white;}
+
+.ph.active{
+  transform:scale(1.08);
+  box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+/* CARD */
+
+.card{
+  background:white;
+  border-radius:30px;
+  padding:30px;
+  box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+.q-text{
+  font-size:24px;
+  font-weight:700;
+  color:#444;
+  margin-bottom:20px;
+  text-align:center;
+}
+
+/* HINT */
+
+.hint-box{
+  background:#fff4d6;
+  border-radius:18px;
+  padding:15px;
+  margin-bottom:25px;
+  border-left:8px solid #ffd166;
+}
+
+/* DIGITS */
+
+.digits-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  justify-content:center;
+}
+
+.dcard{
+  width:85px;
+  height:85px;
+  border:none;
+  border-radius:22px;
+  background:linear-gradient(135deg,#ffd166,#ffb703);
+  font-size:36px;
+  font-weight:800;
+  color:#333;
+  cursor:pointer;
+  transition:.25s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 15px rgba(0,0,0,.12);
+}
+
+.dcard:hover{
+  transform:translateY(-8px) rotate(8deg);
+}
+
+.dcard.used{
+  opacity:.3;
+}
+
+.dcard.special{
+  background:linear-gradient(135deg,#ff70a6,#ff4d6d);
+  color:white;
+}
+
+/* ANSWER */
+
+.ans-row{
+  min-height:70px;
+  border-radius:18px;
+  background:#f5f7ff;
+  margin:20px 0;
+  padding:12px;
+  display:flex;
+  gap:10px;
+  justify-content:center;
+}
+
+.aslot{
+  width:60px;
+  height:60px;
+  border-radius:16px;
+  background:white;
+  border:3px solid #9b5de5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  font-weight:700;
+}
+
+/* BUTTONS */
+
+.btn-p{
+  background:linear-gradient(135deg,#9b5de5,#4cc9f0);
+  color:white;
+  border:none;
+  border-radius:50px;
+  padding:14px 28px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.btn-p:hover{
+  transform:scale(1.05);
+}
+
+.btn-s{
+  background:white;
+  border:none;
+  border-radius:50px;
+  padding:14px 28px;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+/* OPTIONS */
+
+.opt{
+  border:none;
+  border-radius:20px;
+  padding:18px;
+  font-size:20px;
+  font-weight:700;
+  background:white;
+  box-shadow:0 5px 15px rgba(0,0,0,.08);
+  transition:.25s;
+}
+
+.opt:hover{
+  transform:translateY(-5px);
+}
+
+.opt.correct{
+  background:#80ed99;
+  color:white;
+}
+
+.opt.wrong{
+  background:#ff6b6b;
+  color:white;
+}
+
+/* FEEDBACK */
+
+.fb.ok{
+  background:linear-gradient(135deg,#80ed99,#57cc99);
+  color:white;
+  border-radius:20px;
+  font-size:18px;
+}
+
+.fb.err{
+  background:linear-gradient(135deg,#ff6b6b,#ff8787);
+  color:white;
+  border-radius:20px;
+  font-size:18px;
+}
+
+/* END CARD */
+
+.end-card{
+  text-align:center;
+  border-radius:35px;
+  padding:40px;
+  background:
+  linear-gradient(
+      135deg,
+      #ffd166,
+      #ff70a6,
+      #4cc9f0
+  );
+  color:white;
+}
+
+.end-score{
+  font-size:70px;
+  font-weight:900;
+}
+
+.end-stars{
+  font-size:50px;
+}
+
+.end-msg{
+  font-size:20px;
+  margin-top:15px;
+}
+
+.conf-dot{
+  width:18px;
+  height:18px;
+  border-radius:50%;
+}
+</style>
+<h2 class="sr-only">لعبة تعليمية تفاعلية: الأعداد والكسور العشرية — السنة الأولى متوسط</h2>
+<div class="g">
+  <div class="hdr">
+    <div class="hdr-title">
+      <div class="t1"><i class="ti ti-math" aria-hidden="true" style="font-size:16px;vertical-align:-2px;margin-left:6px"></i>مغامرة الأعداد والكسور</div>
+      <div class="t2">رياضيات — السنة الأولى متوسط</div>
+    </div>
+    <div class="hdr-stats">
+      <div class="stat"><div class="n" id="sc">0</div><div class="l">نقطة</div></div>
+      <div class="stat"><div class="n" id="qn">1</div><div class="l">/ 12</div></div>
+    </div>
+  </div>
+
+  <div class="pbar-wrap"><div class="pbar" id="pb" style="width:0%"></div></div>
+
+  <div class="phase-strip">
+    <div class="ph p1 active" id="ph1"><i class="ti ti-cards" aria-hidden="true" style="font-size:14px;margin-left:4px"></i>أكوّن عددًا</div>
+    <div class="ph p2" id="ph2"><i class="ti ti-divide" aria-hidden="true" style="font-size:14px;margin-left:4px"></i>الكسور</div>
+    <div class="ph p3" id="ph3"><i class="ti ti-arrows-exchange" aria-hidden="true" style="font-size:14px;margin-left:4px"></i>التحويل</div>
+    <div class="ph p4" id="ph4"><i class="ti ti-trophy" aria-hidden="true" style="font-size:14px;margin-left:4px"></i>التحدي</div>
+  </div>
+
+  <div id="ga"></div>
+</div>
+
+<script>
+const QQ=[
+  {ph:1,type:"build",q:"استخدم الأرقام <b>5، 8، 1، 9</b> — كوّن أكبر عدد ممكن!",hint:"ضع الرقم الأكبر في منزلة الآلاف.",digits:["5","8","1","9"],check:v=>v==="9851",ans:"9851"},
+  {ph:1,type:"build",q:"نفس الأرقام <b>5، 8، 1، 9</b> — كوّن أصغر عدد ممكن!",hint:"ابدأ بالرقم الأصغر. لكن انتبه: لا يبدأ العدد بالصفر!",digits:["5","8","1","9"],check:v=>v==="1589",ans:"1589"},
+  {ph:1,type:"build_range",q:"استخدم الأرقام <b>3، 5، 7، 0</b> — كوّن عددًا بين 3000 و4000.",hint:"يبدأ حتمًا بـ 3. رتّب بقية الأرقام كما تشاء.",digits:["3","5","7","0"],check:v=>{const n=parseInt(v);const s=[...v].sort().join("");return n>3000&&n<4000&&s==="0357";},ans:"مثل: 3057 أو 3507"},
+  {ph:2,type:"nl",q:"حرّك النقطة: أين يقع <b>3/10</b> على خط الأعداد؟",hint:"بين 0 و1، قسّمنا المسافة إلى 10 أجزاء متساوية.",target:3,max:10,label:"3/10 = 0.3"},
+  {ph:2,type:"vis",q:"ما معنى <b>1/10</b> كعدد عشري؟",hint:"واحد جزء من عشرة أجزاء متساوية.",fill:1,total:10,opts:["10","0.1","0.01","1"],correct:1},
+  {ph:2,type:"cmp",q:"أيهما أكبر؟",hint:"المقامات متساوية — قارن البسطين مباشرة.",a:"5/10",b:"7/10",correct:"b"},
+  {ph:3,type:"input",q:"حوّل إلى كتابة عشرية: <b>7/10</b>",hint:"المقام 10 → رقم واحد بعد الفاصلة. البسط مباشرة بعدها.",accept:["0.7",".7"],ans:"0.7"},
+  {ph:3,type:"input",q:"حوّل إلى كتابة عشرية: <b>25/100</b>",hint:"المقام 100 → منزلتان بعد الفاصلة.",accept:["0.25",".25"],ans:"0.25"},
+  {ph:3,type:"input",q:"حوّل إلى كسر: <b>0.09</b>",hint:"منزلتان بعد الفاصلة → المقام 100.",accept:["9/100"],ans:"9/100"},
+  {ph:4,type:"mcq",q:"أيهما أكبر: <b>0.8</b> أم <b>0.75</b> ؟",hint:"قارن منزلة العشور أولًا: 8 عشور مقابل 7 عشور.",opts:["0.75","0.8","متساويان","لا يمكن المقارنة"],correct:1},
+  {ph:4,type:"input",q:"أنا أفكر في عدد يساوي <b>7/10</b>. حوّله إلى كتابة عشرية.",hint:"المقام 10 → رقم واحد بعد الفاصلة.",accept:["0.7",".7"],ans:"0.7"},
+  {ph:4,type:"build_dec",q:"استخدم الأرقام <b>3، 5، 7، 0</b> — كوّن عددًا عشريًا!",hint:"أضف فاصلة بين الأرقام لتحصل على عدد عشري.",digits:["3","5","7","0"],check:v=>v.includes(".")&&!isNaN(parseFloat(v))&&v.replace(".","").length===4&&[...v.replace(".","")].sort().join("")==="0357",ans:"مثل: 3.057 أو 50.37"}
+];
+
+let cur=0,score=0,done=false,bans=[],busedIdx=[];
+
+function upd(){
+  document.getElementById("sc").textContent=score;
+  document.getElementById("qn").textContent=Math.min(cur+1,QQ.length);
+  document.getElementById("pb").style.width=(cur/QQ.length*100)+"%";
+  const ph=cur<QQ.length?QQ[cur].ph:4;
+  [1,2,3,4].forEach(p=>{
+    const el=document.getElementById("ph"+p);
+    el.classList.remove("active","done");
+    if(p<ph) el.classList.add("done");
+    else if(p===ph) el.classList.add("active");
+  });
+}
+
+function render(){
+  if(cur>=QQ.length){renderEnd();return;}
+  done=false;bans=[];busedIdx=[];
+  upd();
+  const q=QQ[cur];
+  const ga=document.getElementById("ga");
+  let h=`<div class="card">`;
+  h+=`<div class="q-text">${q.q}</div>`;
+  h+=`<div class="hint-box"><i class="ti ti-bulb" aria-hidden="true"></i><span>${q.hint}</span></div>`;
+
+  if(q.type==="build"||q.type==="build_range"||q.type==="build_dec"){
+    h+=`<div class="digits-area"><div class="digits-label">البطاقات المتاحة — اضغط لاختيار:</div><div class="digits-row" id="dr">`;
+    q.digits.forEach((d,i)=>h+=`<div class="dcard" id="dc${i}" onclick="pick('${d}',${i})">${d}</div>`);
+    h+=`</div></div>`;
+    if(q.type==="build_dec") h+=`<div class="digits-row" style="margin-bottom:10px"><div class="dcard special" onclick="addDot()">.</div></div>`;
+    h+=`<div class="ans-label">عددك:</div><div class="ans-row" id="ar"><span style="font-size:13px;color:var(--color-text-tertiary)">اضغط على الأرقام...</span></div>`;
+    h+=`<div class="btn-row" style="margin-top:10px"><button class="btn-p" onclick="checkBuild()"><i class="ti ti-check" aria-hidden="true"></i> تحقق</button><button class="btn-s" onclick="clrBuild()"><i class="ti ti-refresh" aria-hidden="true"></i> مسح</button></div>`;
+  }
+  else if(q.type==="nl"){
+    h+=`<div class="nl-wrap">`;
+    h+=`<div class="nl-track" id="nlt" onclick="nlClick(event)"><div class="nl-fill" id="nlf" style="width:0%"></div><div class="nl-thumb" id="nlth" style="left:0%"></div></div>`;
+    h+=`<div class="nl-labels"><span>0</span><span>0.1</span><span>0.2</span><span>0.3</span><span>0.4</span><span>0.5</span><span>0.6</span><span>0.7</span><span>0.8</span><span>0.9</span><span>1</span></div>`;
+    h+=`<div class="nl-val" id="nlv">?</div></div>`;
+    h+=`<div class="btn-row"><button class="btn-p" onclick="checkNL()"><i class="ti ti-check" aria-hidden="true"></i> تحقق</button></div>`;
+  }
+  else if(q.type==="vis"){
+    h+=`<div class="fraction-vis" id="fvis">`;
+    for(let i=0;i<q.total;i++) h+=`<div class="fblock" id="fb${i}"></div>`;
+    h+=`</div>`;
+    h+=`<div class="opts">`;
+    q.opts.forEach((o,i)=>h+=`<button class="opt" id="opt${i}" onclick="chkMCQ(${i})">${o}</button>`);
+    h+=`</div>`;
+  }
+  else if(q.type==="mcq"){
+    h+=`<div class="opts">`;
+    q.opts.forEach((o,i)=>h+=`<button class="opt" id="opt${i}" onclick="chkMCQ(${i})">${o}</button>`);
+    h+=`</div>`;
+  }
+  else if(q.type==="cmp"){
+    h+=`<div class="cmp-row"><button class="cmp-btn" id="opta" onclick="chkCmp('a')">${q.a}</button><button class="cmp-btn" id="optb" onclick="chkCmp('b')">${q.b}</button></div>`;
+  }
+  else if(q.type==="input"){
+    h+=`<input class="inp" id="inp" placeholder="اكتب إجابتك..." onkeydown="if(event.key==='Enter')chkInp()" dir="ltr">`;
+    h+=`<div class="btn-row"><button class="btn-p" onclick="chkInp()"><i class="ti ti-check" aria-hidden="true"></i> تحقق</button></div>`;
+  }
+
+  h+=`<div class="fb" id="fb2"></div>`;
+  h+=`<div class="next-wrap" id="nw"><button class="btn-p" onclick="nxt()"><i class="ti ti-arrow-left" aria-hidden="true"></i> ${cur+1<QQ.length?"السؤال التالي":"النتيجة النهائية"}</button></div>`;
+  h+=`</div>`;
+  ga.innerHTML=h;
+
+  if(q.type==="vis"){
+    setTimeout(()=>{for(let i=0;i<q.fill;i++){const el=document.getElementById("fb"+i);if(el){el.classList.add("fill");}}},200);
+  }
+  if(q.type==="nl") initNL();
+}
+
+let nlVal=null;
+function initNL(){
+  const track=document.getElementById("nlt");
+  let dragging=false;
+  function setPos(px){
+    const rect=track.getBoundingClientRect();
+    const pct=Math.max(0,Math.min(1,(px-rect.left)/rect.width));
+    const v=Math.round(pct*10)/10;
+    nlVal=v;
+    const pctStr=(pct*100).toFixed(1)+"%";
+    document.getElementById("nlf").style.width=pctStr;
+    document.getElementById("nlth").style.left=pctStr;
+    document.getElementById("nlv").textContent=v.toFixed(1);
+  }
+  document.getElementById("nlth").addEventListener("mousedown",e=>{dragging=true;e.preventDefault();});
+  document.addEventListener("mousemove",e=>{if(dragging)setPos(e.clientX);});
+  document.addEventListener("mouseup",()=>{dragging=false;});
+  track.addEventListener("click",e=>setPos(e.clientX));
+  document.getElementById("nlth").addEventListener("touchstart",e=>{dragging=true;},{passive:true});
+  document.addEventListener("touchmove",e=>{if(dragging)setPos(e.touches[0].clientX);},{passive:true});
+  document.addEventListener("touchend",()=>{dragging=false;});
+}
+function nlClick(e){setPos&&setPos(e.clientX);}
+
+function pick(d,i){
+  if(done) return;
+  const el=document.getElementById("dc"+i);
+  if(el.classList.contains("used")) return;
+  el.classList.add("used");
+  busedIdx.push(i);
+  bans.push(d);
+  updateAR();
+}
+function addDot(){
+  if(done) return;
+  bans.push(".");
+  updateAR();
+}
+function updateAR(){
+  const ar=document.getElementById("ar");
+  if(!bans.length){ar.innerHTML=`<span style="font-size:13px;color:var(--color-text-tertiary)">اضغط على الأرقام...</span>`;return;}
+  ar.innerHTML=bans.map(c=>`<div class="aslot${c==="."?" dot":""}">${c}</div>`).join("");
+}
+function clrBuild(){
+  bans=[];busedIdx=[];
+  QQ[cur].digits.forEach((_,i)=>{const e=document.getElementById("dc"+i);if(e)e.classList.remove("used");});
+  updateAR();
+}
+function checkBuild(){
+  if(done) return;
+  const q=QQ[cur];
+  const v=bans.join("");
+  if(bans.filter(c=>c!==".").length<q.digits.length){showFB(false,"استخدم كل الأرقام أولًا.");return;}
+  finalize(q.check(v), q.ans);
+}
+function checkNL(){
+  if(done) return;
+  const q=QQ[cur];
+  if(nlVal===null){showFB(false,"حرّك النقطة على خط الأعداد أولًا.");return;}
+  const ok=Math.abs(nlVal-q.target/q.max)<0.05;
+  finalize(ok, q.label);
+}
+function chkMCQ(i){
+  if(done) return;
+  const q=QQ[cur];
+  const ok=i===q.correct;
+  document.querySelectorAll(".opt").forEach((b,j)=>{b.onclick=null;if(j===q.correct)b.classList.add("correct");else if(j===i&&!ok)b.classList.add("wrong");});
+  finalize(ok, q.opts[q.correct]);
+}
+function chkCmp(c){
+  if(done) return;
+  const q=QQ[cur];
+  const ok=c===q.correct;
+  document.getElementById("opta").onclick=null;
+  document.getElementById("optb").onclick=null;
+  document.getElementById("opt"+q.correct).classList.add("correct");
+  if(!ok) document.getElementById("opt"+c).classList.add("wrong");
+  finalize(ok, q[q.correct]);
+}
+function chkInp(){
+  if(done) return;
+  const v=(document.getElementById("inp").value||"").trim().replace(",",".");
+  const q=QQ[cur];
+  const ok=q.accept.includes(v);
+  finalize(ok, q.ans);
+}
+function finalize(ok, ans){
+  done=true;
+  if(ok) score+=10;
+  showFB(ok, ok?null:`الإجابة الصحيحة: ${ans}`);
+  document.getElementById("nw").style.display="block";
+  upd();
+}
+function showFB(ok,msg){
+  const el=document.getElementById("fb2");
+  el.className="fb show "+(ok?"ok":"err");
+  el.innerHTML=ok
+    ?`<i class="ti ti-circle-check" aria-hidden="true"></i> ممتاز! إجابة صحيحة — +10 نقاط`
+    :`<i class="ti ti-circle-x" aria-hidden="true"></i> ليس تمامًا. ${msg||""}`;
+}
+function nxt(){cur++;render();}
+
+function renderEnd(){
+  document.getElementById("pb").style.width="100%";
+  [1,2,3,4].forEach(p=>document.getElementById("ph"+p).classList.add("done"));
+  const pct=Math.round(score/(QQ.length*10)*100);
+  const stars=pct>=90?"⭐⭐⭐":pct>=60?"⭐⭐":"⭐";
+  const msg=pct>=90?"أداء استثنائي! أنت خبير الأعداد العشرية":pct>=60?"جيد جدًا! تقدّم رائع، واصل المجهود":"لا بأس — التكرار طريق النجاح. جرّب مرة أخرى!";
+  const cols=["#534AB7","#1D9E75","#D85A30","#BA7517","#D4537E","#3B6D11","#378ADD","#D85A30"];
+  const dots=cols.map(c=>`<div class="conf-dot" style="background:${c}"></div>`).join("");
+  document.getElementById("ga").innerHTML=`
+    <div class="end-card">
+      <div class="confetti-row">${dots}</div>
+      <div class="end-stars">${stars}</div>
+      <div class="end-score">${score}</div>
+      <div class="end-max">من ${QQ.length*10} نقطة — ${pct}%</div>
+      <div class="end-msg">${msg}</div>
+      <div style="margin-top:1.5rem;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-p" onclick="restart()"><i class="ti ti-refresh" aria-hidden="true"></i> العب مرة أخرى</button>
+        <button class="btn-s" onclick="sendPrompt('أريد تمارين إضافية على الكسور العشرية لمستوى السنة الأولى متوسط') ">المزيد من التمارين ↗</button>
+      </div>
+    </div>`;
+}
+function restart(){cur=0;score=0;render();}
+render();
+</script>
